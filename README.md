@@ -70,12 +70,12 @@ I build software for Nigeria that turns scattered public records and field data 
 ## Recently updated
 
 <!--ACTIVITY:START-->
-- **[Farms-Portal](https://github.com/Basit-of-Africa/Farms-Portal)** · 17 Dec 2026
-- **[trustpointrealty](https://github.com/Basit-of-Africa/trustpointrealty)** · 14 Dec 2026
-- **[furis](https://github.com/Basit-of-Africa/furis)** · 17 Nov 2026
-- **[YodaAI---Your-No.-1-Career-Buddy](https://github.com/Basit-of-Africa/YodaAI---Your-No.-1-Career-Buddy)** · 29 Oct 2026
-- **[FraudCheckr](https://github.com/Basit-of-Africa/FraudCheckr)** · 23 Oct 2026
-- **[Upscale-AgTech](https://github.com/Basit-of-Africa/Upscale-AgTech)** · 12 Sep 2026
+- **[Farms-Portal](https://github.com/Basit-of-Africa/Farms-Portal)** · TypeScript · 17 Dec 2026<br>A lightweight Django client portal for agro-real-estate farm management. Supports role-based access for Admins, Farm Managers, and Investors — with per-investor farm dashboards, update feeds, document vaults, and financial payout tracking. Built for Adubiaro Farm Estates.
+- **[trustpointrealty](https://github.com/Basit-of-Africa/trustpointrealty)** · TypeScript · 14 Dec 2026
+- **[furis](https://github.com/Basit-of-Africa/furis)** · Python · 17 Nov 2026<br>An institutional research intelligence and verification system, not simply a publication search engine or a citation-counting dashboard.
+- **[YodaAI---Your-No.-1-Career-Buddy](https://github.com/Basit-of-Africa/YodaAI---Your-No.-1-Career-Buddy)** · TypeScript · 29 Oct 2026<br>AI-powered career companion helping job seekers optimize CVs, prep for interviews, and build employability skills. Built by iLEAD AFRICA.
+- **[FraudCheckr](https://github.com/Basit-of-Africa/FraudCheckr)** · JavaScript · 23 Oct 2026
+- **[Upscale-AgTech](https://github.com/Basit-of-Africa/Upscale-AgTech)** · TypeScript · 12 Sep 2026<br>Production-grade agricultural technology and verification stack making farm production measurable, intelligent, and verifiable.
 <!--ACTIVITY:END-->
 
 <sub>The charts and lists on this page refresh daily through <a href=".github/workflows/update-readme.yml">GitHub Actions</a>.</sub>
