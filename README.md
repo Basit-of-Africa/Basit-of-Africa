@@ -1,7 +1,7 @@
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="AbdulBasit Ajibade: open data, civic tech and agriculture" width="100%">
+  <img src="assets/banner-light.svg" alt="AbdulBasit Ajibade: Digital Product Specialist | business systems, open data, civic tech and agriculture" width="100%">
 </picture>
 </p>
 
