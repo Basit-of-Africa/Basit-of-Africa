@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-I turn everyday operations and scattered information into digital products people can use, from bookkeeping and client portals for businesses to farm advisory tools and open data platforms. See **[FarmTrace](https://github.com/Basit-of-Africa/harvest-books)** for business, **[KulimaAPI](https://github.com/Basit-of-Africa/KulimaAPI)** for agriculture and **[Metrico](https://metrico-ten.vercel.app)** for open data.
+I turn everyday operations and scattered information into digital products people can use, from bookkeeping and client portals for businesses to farm advisory tools and open data platforms. My work includes **FarmTrace** for business, **KulimaAPI** for agriculture and **[Metrico](https://metrico-ten.vercel.app)** for open data.
 
 <p>
 <picture>
