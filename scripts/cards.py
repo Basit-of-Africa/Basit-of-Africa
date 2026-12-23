@@ -4,8 +4,10 @@ from html import escape
 W = 840
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 THEMES = {
-    "light": dict(bg="#ffffff", line="#d1d9e0", ink="#1f2328", soft="#59636e", accent="#0a7d4f"),
-    "dark": dict(bg="#0d1117", line="#3d444d", ink="#f0f6fc", soft="#9198a1", accent="#3ecf8e"),
+    "light": dict(bg="#ffffff", line="#d1d9e0", ink="#1f2328", soft="#59636e", accent="#0a7d4f",
+                  empty="#ebedf0", dots=["#b5e3c8", "#5cbf8a", "#1f9560", "#0a5c3a"]),
+    "dark": dict(bg="#0d1117", line="#3d444d", ink="#f0f6fc", soft="#9198a1", accent="#3ecf8e",
+                 empty="#1b222b", dots=["#0f4a31", "#15774d", "#24a76d", "#5fe3a6"]),
 }
 
 
@@ -35,6 +37,27 @@ def streaks(days):
             break
         current += 1
     return current, longest
+
+
+def banner(calendar, t):
+    """Name and tagline beside a dot chart: one column per week, the last 20 weeks up to today."""
+    days = [d["contributionCount"] for w in calendar["weeks"] for d in w["contributionDays"]][-140:]
+    weeks = [sum(days[max(0, end - 7):end]) for end in range(len(days), 0, -7)][::-1]
+    weeks = [0] * (20 - len(weeks)) + weeks
+    top = max(weeks) or 1
+    body = [text(36, 68, "AbdulBasit", 46, t["ink"], 700), text(36, 116, "Ajibade", 46, t["ink"], 700),
+            text(36, 152, "Digital Product Specialist", 19, t["ink"], 600),
+            text(36, 178, "Business systems, open data,", 19, t["soft"]),
+            text(36, 202, "civic tech and agriculture", 19, t["soft"])]
+    for i, n in enumerate(weeks):
+        height = -(-10 * n // top)  # rounded up, so any activity shows
+        color = t["dots"][-(-4 * n // top) - 1]
+        for row in range(10):
+            r, fill = (6, color) if row < height else (2.5, t["empty"])
+            body.append(f'<circle cx="{470 + 18 * i}" cy="{196 - 18 * row}" r="{r}" fill="{fill}"/>')
+    label = ("AbdulBasit Ajibade: Digital Product Specialist | business systems, open data, civic tech "
+             "and agriculture. Chart: contributions per week over the last 20 weeks")
+    return card(224, label, body, t)
 
 
 def contributions(calendar, repo_count, t):

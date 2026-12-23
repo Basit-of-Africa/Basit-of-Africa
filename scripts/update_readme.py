@@ -75,6 +75,7 @@ def main():
     for edge in (e for r in repos for e in r["languages"]["edges"]):
         sizes[edge["node"]["name"]] += edge["size"]
         colors[edge["node"]["name"]] = edge["node"]["color"]
+    draw("banner", lambda t: cards.banner(calendar, t))
     draw("contributions", lambda t: cards.contributions(calendar, len(repos), t))
     if sizes:
         draw("languages", lambda t: cards.languages(sizes, colors, t))
