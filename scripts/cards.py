@@ -4,12 +4,9 @@ from html import escape
 W = 840
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 THEMES = {
-    "light": dict(bg="#ffffff", line="#d1d9e0", ink="#1f2328", soft="#59636e", accent="#0a7d4f",
-                  heat=["#ebedf0", "#b5e3c8", "#5cbf8a", "#1f9560", "#0a5c3a"]),
-    "dark": dict(bg="#0d1117", line="#3d444d", ink="#f0f6fc", soft="#9198a1", accent="#3ecf8e",
-                 heat=["#1b222b", "#0f4a31", "#15774d", "#24a76d", "#5fe3a6"]),
+    "light": dict(bg="#ffffff", line="#d1d9e0", ink="#1f2328", soft="#59636e", accent="#0a7d4f"),
+    "dark": dict(bg="#0d1117", line="#3d444d", ink="#f0f6fc", soft="#9198a1", accent="#3ecf8e"),
 }
-LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
 
 def text(x, y, body, size, fill, weight=400, anchor="start"):
@@ -22,11 +19,6 @@ def card(height, label, body, t):
             f'height="{height}" role="img" aria-label="{escape(label)}" font-family="{FONT}">'
             f'<rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="12" fill="{t["bg"]}" '
             f'stroke="{t["line"]}"/>{"".join(body)}</svg>\n')
-
-
-def pending(t):
-    return card(120, "Waiting for the first update",
-                [text(W / 2, 66, "Appears after the first update", 18, t["soft"], anchor="middle")], t)
 
 
 def streaks(days):
@@ -46,8 +38,7 @@ def streaks(days):
 
 
 def contributions(calendar, repo_count, t):
-    weeks = calendar["weeks"][-53:]
-    current, longest = streaks([d for w in weeks for d in w["contributionDays"]])
+    current, longest = streaks([d for w in calendar["weeks"] for d in w["contributionDays"]])
     total = calendar["totalContributions"]
     stats = [(f"{total:,}", "contributions, past year"), (current, "day streak now"),
              (longest, "day best streak"), (repo_count, "public projects")]
@@ -55,23 +46,9 @@ def contributions(calendar, repo_count, t):
     for i, (value, name) in enumerate(stats):
         x = 32 + i * 202
         body += [text(x, 62, value, 38, t["accent"], 700), text(x, 90, name, 16, t["soft"])]
-    left, step, month, last_x = 32, 14.7, None, -99
-    for i, week in enumerate(weeks):
-        x = left + i * step
-        first = week["contributionDays"][0]["date"]
-        if first[:7] != month:
-            month = first[:7]
-            if x - last_x > 40 and i < len(weeks) - 2:
-                name = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(first[5:7]) - 1]
-                body.append(text(x, 134, name, 13, t["soft"]))
-                last_x = x
-        for d in week["contributionDays"]:
-            fill = t["heat"][LEVELS.index(d["contributionLevel"])]
-            body.append(f'<rect x="{x:.1f}" y="{144 + d["weekday"] * step:.1f}" width="11.7" '
-                        f'height="11.7" rx="2.5" fill="{fill}"/>')
     label = (f"{total} contributions in the last year, current streak {current} days, "
              f"best streak {longest} days, {repo_count} public projects")
-    return card(272, label, body, t)
+    return card(122, label, body, t)
 
 
 def languages(sizes, colors, t):
