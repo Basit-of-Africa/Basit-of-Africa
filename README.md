@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-I build software for Nigeria that turns scattered public records and field data into something people can search, check and act on. Start with **[Metrico](https://metrico-ten.vercel.app)**, my live open data portal.
+I turn everyday operations and scattered information into digital products people can use, from bookkeeping and client portals for businesses to farm advisory tools and open data platforms. See **[FarmTrace](https://github.com/Basit-of-Africa/harvest-books)** for business, **[KulimaAPI](https://github.com/Basit-of-Africa/KulimaAPI)** for agriculture and **[Metrico](https://metrico-ten.vercel.app)** for open data.
 
 <p>
 <picture>
